@@ -64,7 +64,6 @@ let user = run_blocking(get_user("123".into()), &transport)?;
 
 assert_eq!(user.name, "Alice");
 assert_eq!(transport.requests()[0].uri().path(), "/users/123");
-# Ok::<(), ApiError>(())
 ```
 
 ## Helpers
@@ -75,17 +74,14 @@ Request builders create ordinary `HttpRequest` values:
 let req = reqflow::post("/users")
     .header(http::header::ACCEPT, "application/json")
     .body(bytes::Bytes::from_static(b"body"))?;
-# Ok::<(), http::Error>(())
 ```
 
 Retry uses a factory so each attempt starts from a fresh flow:
 
 ```rust
-# use reqflow::{FlowExt, HttpFailure, ResponseError, request, retry};
 let flow = retry(|| request(reqflow::get("/users/123").empty().unwrap()).bytes())
     .attempts(3)
     .when(|err: &ResponseError| matches!(err, ResponseError::Http(HttpFailure::Timeout)));
-# let _ = flow;
 ```
 
 Use `run_blocking_observed` or `run_async_observed` with `FlowObserver` to
@@ -113,14 +109,10 @@ Both adapters accept absolute request URIs directly. Relative URIs such as
 `/users/123` require a configured base URL:
 
 ```rust
-# #[cfg(feature = "reqwest")]
-# {
 let transport = reqflow::ReqwestTransport::with_base_url(
     reqwest::Client::new(),
     "https://api.example.com/".parse().unwrap(),
 );
-# let _ = transport;
-# }
 ```
 
 HTTP status codes are returned as `HttpResponse` values. A 404 or 500 response

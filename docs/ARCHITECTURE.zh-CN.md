@@ -126,9 +126,5 @@ replay engine 或跨语言 binding。
 - streaming response body
 - streaming request body
 - 并发 `NeedMany`
-- 创建 runtime
-- core 依赖 tokio
-- proc macro
-- Python binding
 
 这些能力后续可以在不改变 flow/effect/driver 基本模型的前提下继续加入。

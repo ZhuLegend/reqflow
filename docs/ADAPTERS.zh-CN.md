@@ -16,16 +16,12 @@ reqflow = { version = "0.1", features = ["reqwest"] }
 `ReqwestTransport` 用于 `run_async`：
 
 ```rust
-# #[cfg(feature = "reqwest")]
-# async fn example(flow: impl reqflow::Flow<Output = (), Error = reqflow::HttpFailure>) -> Result<(), reqflow::HttpFailure> {
 let transport = reqflow::ReqwestTransport::with_base_url(
     reqwest::Client::new(),
     "https://api.example.com/".parse().unwrap(),
 );
 
 reqflow::run_async(flow, &transport).await?;
-# Ok(())
-# }
 ```
 
 `ReqwestTransport` 会把 reqwest timeout error 映射为 `HttpFailure::Timeout`；其他
@@ -43,16 +39,12 @@ reqflow = { version = "0.1", features = ["ureq"] }
 `UreqTransport` 用于 `run_blocking`：
 
 ```rust
-# #[cfg(feature = "ureq")]
-# fn example(flow: impl reqflow::Flow<Output = (), Error = reqflow::HttpFailure>) -> Result<(), reqflow::HttpFailure> {
 let transport = reqflow::UreqTransport::with_base_url(
     ureq::Agent::new_with_defaults(),
     "https://api.example.com/".parse().unwrap(),
 );
 
 reqflow::run_blocking(flow, &transport)?;
-# Ok(())
-# }
 ```
 
 `UreqTransport` 会关闭 ureq 默认的 `http_status_as_error` 行为。这是有意设计：
