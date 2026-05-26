@@ -6,6 +6,8 @@ license = "MIT OR Apache-2.0"
 description = "Runtime-free, effect-based HTTP request flows for Rust"
 readme = "README.md"
 documentation = "https://docs.rs/reqflow"
+homepage = "https://github.com/ZhuLegend/reqflow"
+repository = "https://github.com/ZhuLegend/reqflow"
 
 [lints.rust]
 missing_docs = "warn"
