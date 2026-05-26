@@ -1,0 +1,31 @@
+# Rust
+/target/
+**/*.rs.bk
+*.profraw
+*.profdata
+perf.data
+perf.data.old
+tarpaulin-report.html
+/coverage/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# IDEs and editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local environment
+.env
+.env.*
+!.env.example

@@ -1,0 +1,7 @@
+[workspace]
+changelog_update = true
+git_release_enable = true
+release_always = false
+semver_check = true
+publish = true
+publish_all_features = true
