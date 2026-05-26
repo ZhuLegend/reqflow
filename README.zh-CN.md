@@ -64,7 +64,6 @@ let user = run_blocking(get_user("123".into()), &transport)?;
 
 assert_eq!(user.name, "Alice");
 assert_eq!(transport.requests()[0].uri().path(), "/users/123");
-# Ok::<(), ApiError>(())
 ```
 
 ## Helpers
@@ -75,17 +74,14 @@ request builder 会创建普通的 `HttpRequest`：
 let req = reqflow::post("/users")
     .header(http::header::ACCEPT, "application/json")
     .body(bytes::Bytes::from_static(b"body"))?;
-# Ok::<(), http::Error>(())
 ```
 
 retry 使用 factory，因此每次 attempt 都会从新的 flow 开始：
 
 ```rust
-# use reqflow::{FlowExt, HttpFailure, ResponseError, request, retry};
 let flow = retry(|| request(reqflow::get("/users/123").empty().unwrap()).bytes())
     .attempts(3)
     .when(|err: &ResponseError| matches!(err, ResponseError::Http(HttpFailure::Timeout)));
-# let _ = flow;
 ```
 
 可以用 `run_blocking_observed` 或 `run_async_observed` 搭配 `FlowObserver`
@@ -110,14 +106,10 @@ let flow = retry(|| request(reqflow::get("/users/123").empty().unwrap()).bytes()
 base URL：
 
 ```rust
-# #[cfg(feature = "reqwest")]
-# {
 let transport = reqflow::ReqwestTransport::with_base_url(
     reqwest::Client::new(),
     "https://api.example.com/".parse().unwrap(),
 );
-# let _ = transport;
-# }
 ```
 
 HTTP status code 会作为 `HttpResponse` 返回。404 或 500 不会被视为

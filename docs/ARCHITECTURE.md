@@ -131,9 +131,5 @@ The current version does not support:
 - streaming response bodies
 - streaming request bodies
 - concurrent `NeedMany`
-- runtime creation
-- tokio as a core dependency
-- proc macros
-- Python bindings
 
 Those can be added later without changing the basic flow/effect/driver model.

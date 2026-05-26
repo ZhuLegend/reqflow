@@ -17,16 +17,12 @@ reqflow = { version = "0.1", features = ["reqwest"] }
 Use `ReqwestTransport` with `run_async`:
 
 ```rust
-# #[cfg(feature = "reqwest")]
-# async fn example(flow: impl reqflow::Flow<Output = (), Error = reqflow::HttpFailure>) -> Result<(), reqflow::HttpFailure> {
 let transport = reqflow::ReqwestTransport::with_base_url(
     reqwest::Client::new(),
     "https://api.example.com/".parse().unwrap(),
 );
 
 reqflow::run_async(flow, &transport).await?;
-# Ok(())
-# }
 ```
 
 `ReqwestTransport` maps reqwest timeout errors to `HttpFailure::Timeout`; other
@@ -44,16 +40,12 @@ reqflow = { version = "0.1", features = ["ureq"] }
 Use `UreqTransport` with `run_blocking`:
 
 ```rust
-# #[cfg(feature = "ureq")]
-# fn example(flow: impl reqflow::Flow<Output = (), Error = reqflow::HttpFailure>) -> Result<(), reqflow::HttpFailure> {
 let transport = reqflow::UreqTransport::with_base_url(
     ureq::Agent::new_with_defaults(),
     "https://api.example.com/".parse().unwrap(),
 );
 
 reqflow::run_blocking(flow, &transport)?;
-# Ok(())
-# }
 ```
 
 `UreqTransport` disables ureq's default `http_status_as_error` behavior. This is
